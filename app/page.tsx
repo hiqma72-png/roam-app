@@ -43,9 +43,20 @@ export default function RoamHome() {
     };
     fetchListings();
 
-    supabase.auth.getUser().then(({ data }) => setUser(data.user));
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+      if (session?.user && window.location.hash.includes("access_token")) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+    });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null); if (session?.user) setIsAuthOpen(false);
+      setUser(session?.user ?? null);
+      if (session?.user) {
+        setIsAuthOpen(false);
+        if (window.location.hash.includes("access_token")) {
+          window.history.replaceState(null, "", window.location.pathname);
+        }
+      }
     });
     return () => listener.subscription.unsubscribe();
   }, []);
