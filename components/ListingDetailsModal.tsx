@@ -38,13 +38,14 @@ export default function ListingDetailsModal({ item, lang, onClose }: ListingDeta
   );
 
   return (
-    <div dir={isAr ? "rtl" : "ltr"} className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
-      <div className="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative my-8">
+    <div onClick={onClose} dir={isAr ? "rtl" : "ltr"} className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+      <div onClick={(e) => e.stopPropagation()} className="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative my-8">
         <button
           onClick={onClose}
-          className="absolute top-4 end-4 z-20 p-2.5 rounded-full bg-white/90 hover:bg-white text-slate-700 shadow-md transition"
+          aria-label="Close"
+          className="fixed top-5 end-5 sm:top-6 sm:end-8 z-50 p-3 rounded-full bg-white hover:bg-slate-100 text-slate-900 shadow-xl border border-slate-200 transition cursor-pointer"
         >
-          <X size={20} />
+          <X size={24} />
         </button>
 
         <div className="relative h-72 sm:h-96 bg-slate-100">
