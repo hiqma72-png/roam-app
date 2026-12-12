@@ -132,7 +132,7 @@ export default function HeroSearch({
 
       {/* Search Box Container */}
       <div className="relative z-20 bg-white rounded-2xl p-4 shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-2 sm:pb-3 mb-2.5 sm:mb-4">
           <div className="flex items-center gap-4">
             <button 
               type="button"
@@ -158,8 +158,8 @@ export default function HeroSearch({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
-          <div className="relative flex items-center gap-3 p-2 border-slate-100 md:border-e">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4 items-center">
+          <div className="col-span-2 md:col-span-1 relative flex items-center gap-2.5 p-1.5 md:p-2 border-b md:border-b-0 border-slate-100 md:border-e">
             <MapPin className="text-slate-400 shrink-0" size={20} />
             <div className="w-full relative">
               <label className="block text-xs font-bold text-slate-800">{t.hero.location}</label>
@@ -206,7 +206,7 @@ export default function HeroSearch({
               </div>
             </div>
           ) : (
-            <div className="relative flex items-center gap-3 p-2 border-slate-100 md:border-e">
+            <div className="col-span-2 md:col-span-1 relative flex items-center gap-2.5 p-1.5 md:p-2 border-b md:border-b-0 border-slate-100 md:border-e">
               <Car className="text-slate-400 shrink-0" size={20} />
               <div className="w-full relative">
                 <label className="block text-xs font-bold text-slate-800">{t.hero.carModel}</label>
@@ -245,7 +245,7 @@ export default function HeroSearch({
           </div>
         )}
 
-        <div className="flex items-center gap-3 p-2">
+        <div className="col-span-1 flex items-center gap-2 p-1.5 md:p-2">
           <Calendar className="text-slate-400 shrink-0" size={20} />
           <div className="w-full">
             <label className="block text-xs font-bold text-slate-800">
@@ -259,7 +259,7 @@ export default function HeroSearch({
           <button 
             type="button"
             onClick={onSearch}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 md:py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition w-full"
           >
             <Search size={18} /> {t.hero.searchBtn}
           </button>
