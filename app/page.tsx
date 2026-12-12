@@ -44,12 +44,11 @@ export default function RoamHome() {
     fetchListings();
 
     const initAuth = async () => {
-      if (typeof window !== "undefined" && window.location.hash.includes("access_token=")) {
-        const params = new URLSearchParams(window.location.hash.slice(1));
-        const access_token = params.get("access_token");
-        const refresh_token = params.get("refresh_token");
-        if (access_token && refresh_token) {
-          const { data } = await supabase.auth.setSession({ access_token, refresh_token });
+      if (typeof window !== "undefined") {
+        const urlParams = new URLSearchParams(window.location.search);
+        const codeParam = urlParams.get("code");
+        if (codeParam) {
+          const { data } = await supabase.auth.exchangeCodeForSession(codeParam);
           window.history.replaceState(null, "", window.location.pathname);
           if (data.session?.user) {
             setUser(data.session.user);
