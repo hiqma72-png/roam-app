@@ -43,31 +43,28 @@ export default function RoamHome() {
     };
     fetchListings();
 
-    if (typeof window !== "undefined" && window.location.hash.includes("access_token=")) {
-      const params = new URLSearchParams(window.location.hash.slice(1));
-      const access_token = params.get("access_token");
-      const refresh_token = params.get("refresh_token");
-      if (access_token && refresh_token) {
-        supabase.auth.setSession({ access_token, refresh_token }).then(({ data }) => {
-          if (data.session?.user) setUser(data.session.user);
+    const initAuth = async () => {
+      if (typeof window !== "undefined" && window.location.hash.includes("access_token=")) {
+        const params = new URLSearchParams(window.location.hash.slice(1));
+        const access_token = params.get("access_token");
+        const refresh_token = params.get("refresh_token");
+        if (access_token && refresh_token) {
+          const { data } = await supabase.auth.setSession({ access_token, refresh_token });
           window.history.replaceState(null, "", window.location.pathname);
-        });
-      }
-    }
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-      if (session?.user && window.location.hash.includes("access_token")) {
-        window.history.replaceState(null, "", window.location.pathname);
-      }
-    });
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        setIsAuthOpen(false);
-        if (window.location.hash.includes("access_token")) {
-          window.history.replaceState(null, "", window.location.pathname);
+          if (data.session?.user) {
+            setUser(data.session.user);
+            return;
+          }
         }
       }
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session?.user) setUser(session.user);
+    };
+    initAuth();
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+      if (session?.user) setIsAuthOpen(false);
     });
     return () => listener.subscription.unsubscribe();
   }, []);
